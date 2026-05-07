@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4); /* Sundar Background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .photos {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+
+        .message {
+            color: white;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        #music-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: #ff6b6b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="your-photo.jpg" alt="Beautiful" class="photos">
+        
+        <h1>Happy Birthday, My Love! ❤️</h1>
+        
+        <p class="message">
+            "Aapki smile duniya ki sabse sundar cheez hai. <br>
+            Ye din aapke liye khushiyon se bhara ho!"
+        </p>
+
+        <button id="music-btn" onclick="toggleMusic()">Play Romantic Song 🎵</button>
+        
+        <audio id="bg-music" loop>
+            <source src="your-song-link.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            var music = document.getElementById("bg-music");
+            var btn = document.getElementById("music-btn");
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "Pause Music ⏸️";
+            } else {
+                music.pause();
+                btn.innerHTML = "Play Music 🎵";
+            }
+        }
+    </script>
+</body>
+</html>
